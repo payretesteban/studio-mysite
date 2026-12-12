@@ -40,6 +40,26 @@ export const consultationType = defineType({
       validation: (rule) => rule.max(40),
     }),
     defineField({
+      name: 'homeSteps',
+      title: 'How it works (homepage, large screens)',
+      type: 'array',
+      group: 'home',
+      description:
+        'Up to 3 short steps shown beside the buttons on wide screens, e.g. "Pick a time" → "30-minute call" → "Your next step". Leave empty to use the built-in steps.',
+      of: [
+        {
+          type: 'object',
+          name: 'step',
+          fields: [
+            defineField({name: 'title', title: 'Step', type: 'string', validation: (rule) => rule.required().max(30)}),
+            defineField({name: 'text', title: 'Detail', type: 'string', validation: (rule) => rule.max(60)}),
+          ],
+          preview: {select: {title: 'title', subtitle: 'text'}},
+        },
+      ],
+      validation: (rule) => rule.max(3),
+    }),
+    defineField({
       name: 'title',
       title: 'Services page heading',
       type: 'string',
